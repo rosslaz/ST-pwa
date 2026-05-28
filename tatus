@@ -1,0 +1,51 @@
+[1mdiff --git a/src/pages/shop/EditProduct.vue b/src/pages/shop/EditProduct.vue[m
+[1mindex 1437cd8..decca56 100644[m
+[1m--- a/src/pages/shop/EditProduct.vue[m
+[1m+++ b/src/pages/shop/EditProduct.vue[m
+[36m@@ -137,7 +137,7 @@[m
+     ></v-textarea>[m
+ [m
+     <template v-for="(photo, index) in product.photos">[m
+[31m-      <div style="position: relative" :key="index">[m
+[32m+[m[32m      <div class="mx-2 my-2" style="position: relative; float:left" :key="'edit-product-photos-' + index">[m
+         <v-btn[m
+           x-small[m
+           fab[m
+[36m@@ -146,15 +146,16 @@[m
+           top[m
+           dark[m
+           color="red"[m
+[31m-          class="mt-6 mr-n3"[m
+[32m+[m[32m          class="mt-8 mr-n3"[m
+           @click="removePhoto(index)">[m
+           <v-icon>[m
+             mdi-close[m
+           </v-icon>[m
+         </v-btn>[m
+[31m-        <v-img class="my-2" :height="300" :src="getPhoto(photo)"></v-img>[m
+[32m+[m[32m        <v-img :width="500" :height="500" :src="photo.url"></v-img>[m
+       </div>[m
+     </template>[m
+[32m+[m[32m    <div style="content: '';  display:block;  clear:both;"></div>[m
+     <input ref="addPhotos" style="display: none" type="file" multiple accept="image/*" @change="addPhotos">[m
+     <v-btn color="success" class="my-2" @click="$refs.addPhotos.click()">[m
+         <v-icon[m
+[36m@@ -220,7 +221,8 @@[m [mexport default {[m
+         name: '',[m
+         photos: [],[m
+         description: '',[m
+[31m-        categories: [][m
+[32m+[m[32m        categories: [],[m
+[32m+[m[32m        shipping: [][m
+       },[m
+       packaging_options: [[m
+         'Bales',[m
+[36m@@ -312,7 +314,7 @@[m [mexport default {[m
+     },[m
+     addPhotos (e) {[m
+       const images = e.target.files[m
+[31m-      images.forEach(image => {[m
+[32m+[m[32m      Array.from(images).forEach(image => {[m
+         var newimage = {}[m
+         newimage.src = URL.createObjectURL(image)[m
+         newimage.file = image[m
